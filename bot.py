@@ -7,7 +7,7 @@ logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s
 logger = logging.getLogger(__name__)
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
-KANAL_URL = "https://t.me/bikuponcoo"
+KANAL_URL = "https://t.me/marketindirimlerixx"
 
 # Sadece Yemek, Market ve Ulaşım kaldı
 KATEGORILER = {
