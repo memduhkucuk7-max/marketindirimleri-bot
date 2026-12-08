@@ -9,7 +9,16 @@ logger = logging.getLogger(__name__)
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 KANAL_URL = "https://t.me/marketindirimlerixx"
 
-# Sadece Yemek, Market ve Ulaşım kaldı
+# 👇 SENİN GÖRSEL LİNKLERİN BURAYA EKLENDİ
+SIPARIS_GORSELLERI = [
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113627_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113631_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113634_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113638_Telegram.jpg",
+    # 5. görselin linkini buraya yapıştır (alt satırı kendi 5. görselinle değiştir)
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113638_Telegram.jpg"
+]
+
 KATEGORILER = {
     "yemek": {
         "isim": "🍔 Yemek",
@@ -44,6 +53,7 @@ def ana_menu():
         [InlineKeyboardButton("🍔 Yemek", callback_data="kat_yemek")],
         [InlineKeyboardButton("🛒 Market", callback_data="kat_market")],
         [InlineKeyboardButton("🚕 Ulaşım", callback_data="kat_ulasim")],
+        [InlineKeyboardButton("✅ Tamamlanmış Siparişler", callback_data="tamamlanmis_siparisler")],
     ]
     return InlineKeyboardMarkup(klavye)
 
@@ -70,6 +80,14 @@ async def kategori_sec(update: Update, context: ContextTypes.DEFAULT_TYPE):
         reply_markup=InlineKeyboardMarkup(klavye),
     )
 
+async def tamamlanmis_siparisler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+    await query.message.reply_text("📦 Tamamlanmış siparişlerimiz aşağıdadır:")
+    # Görselleri tek tek alt alta gönderir
+    for link in SIPARIS_GORSELLERI:
+        await query.message.reply_photo(photo=link)
+
 async def ana_menu_don(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
@@ -85,6 +103,7 @@ def main():
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CallbackQueryHandler(kategori_sec, pattern="^kat_"))
+    app.add_handler(CallbackQueryHandler(tamamlanmis_siparisler, pattern="^tamamlanmis_siparisler$"))
     app.add_handler(CallbackQueryHandler(ana_menu_don, pattern="^ana_menu$"))
     app.add_handler(CallbackQueryHandler(noop, pattern="^noop$"))
 
