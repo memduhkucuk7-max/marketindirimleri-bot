@@ -9,14 +9,12 @@ logger = logging.getLogger(__name__)
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
 KANAL_URL = "https://t.me/marketindirimlerixx"
 
-# 👇 SENİN GÖRSEL LİNKLERİN BURAYA EKLENDİ
+# 👇 GÖRSELLERİN LİNKLERİ (Düzeltildi)
 SIPARIS_GORSELLERI = [
-    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113627_Telegram.jpg",
-    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113631_Telegram.jpg",
-    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113634_Telegram.jpg",
-    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113638_Telegram.jpg",
-    # 5. görselin linkini buraya yapıştır (alt satırı kendi 5. görselinle değiştir)
-    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/refs/heads/main/Screenshot_20261208_113638_Telegram.jpg"
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/main/Screenshot_20261208_113627_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/main/Screenshot_20261208_113631_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/main/Screenshot_20261208_113634_Telegram.jpg",
+    "https://raw.githubusercontent.com/memduhkucuk7-max/marketindirimleri-bot/main/Screenshot_20261208_113638_Telegram.jpg",
 ]
 
 KATEGORILER = {
@@ -84,9 +82,13 @@ async def tamamlanmis_siparisler(update: Update, context: ContextTypes.DEFAULT_T
     query = update.callback_query
     await query.answer()
     await query.message.reply_text("📦 Tamamlanmış siparişlerimiz aşağıdadır:")
-    # Görselleri tek tek alt alta gönderir
+    
     for link in SIPARIS_GORSELLERI:
-        await query.message.reply_photo(photo=link)
+        try:
+            await query.message.reply_photo(photo=link)
+        except Exception as e:
+            # Eğer görsel gönderilemezse hatayı sana mesaj olarak atar
+            await query.message.reply_text(f"Görsel yüklenemedi. Hata: {e}\nLink: {link}")
 
 async def ana_menu_don(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
